@@ -130,8 +130,9 @@
             <i class="fa-solid fa-mosque" style="font-size: 3rem; color: var(--gold); margin-bottom: 20px;"></i>
             <p style="margin-bottom: 5px; font-size: 1.5rem;"><strong>NILAI RAPORT</strong></p>
 			<p style="margin-bottom: 20px; font-size: 1rem;"><strong>PENDIDIKAN AGAMA ISLAM DAN BUDI PEKERTI<br>SD NEGERI CURUG DENGDENG</strong></p>
-			<p style="margin-bottom: 10px; font-size: 0.8rem;">Silakan, masukkan kode akses:</p>
+			<p style="margin-bottom: 10px; font-size: 0.8rem;">Silakan, masukkan nama pengguna dan kode akses:</p>
             <div class="form-group">
+				<input type="text" id="username" placeholder="-">
                 <input type="password" id="access-code" class="access-code-input" placeholder="****" maxlength="8">
             </div>
             <div>
@@ -335,15 +336,17 @@
     }
 
     // --- SISTEM VALIDASI AKSES ---
-    function checkAccess() {
-        const code = document.getElementById('access-code').value;
-        if(code === '20201886') {
-            renderUserDashboard();
-            showSection('user-dashboard');
-        } else {
-            alert('Maaf, kode akses salah!');
-        }
-    }
+	function checkAccess() {
+ 	   const user = document.getElementById('username').value.trim();
+ 	   const code = document.getElementById('access-code').value;
+
+ 	 	  if(user === 'guru' && code === 'guru123') {
+  	      renderUserDashboard();
+ 	       showSection('user-dashboard');
+ 	  } else {
+ 	       alert('Maaf, nama pengguna dan/atau kode akses salah!');
+ 	  		 }
+	}
 
     function showAdminLogin() { showSection('admin-login-section'); }
     function backToPortal() { showSection('portal-section'); }
@@ -355,7 +358,7 @@
             renderAdminDashboard();
             showSection('admin-dashboard');
         } else {
-            alert('Nama pengguna dan/atau kata sandi salah!');
+            alert('Maaf, nama pengguna dan/atau kata sandi salah!');
         }
     }
 
